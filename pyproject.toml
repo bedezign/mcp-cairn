@@ -1,0 +1,57 @@
+[build-system]
+requires = ['hatchling']
+build-backend = 'hatchling.build'
+
+[project]
+name = 'cairn'
+version = '0.1.0'
+description = 'Local notes/todo app — SQLite source of truth, FastAPI + MCP interfaces.'
+readme = 'BRIEF.md'
+requires-python = '>=3.12'
+dependencies = [
+    'fastapi',
+    'mcp',
+    "typer>=0.25.1",
+    'uvicorn',
+]
+
+[project.optional-dependencies]
+dev = [
+    'pytest',
+    'pytest-asyncio',
+    'httpx',
+    'ruff',
+    'pyright',
+]
+
+[project.scripts]
+cairn = 'cairn.cli:app'
+cairn-mcp = 'cairn.mcp_server:main'
+cairn-defer = 'cairn.cli_defer:main'
+
+[tool.hatch.build.targets.wheel]
+packages = ['src/cairn']
+
+[tool.pytest.ini_options]
+testpaths = ['tests']
+asyncio_mode = 'auto'
+
+[tool.ruff]
+line-length = 100
+target-version = 'py312'
+
+[tool.ruff.format]
+quote-style = 'single'
+
+[tool.ruff.lint]
+select = ['E', 'F', 'W', 'I', 'B', 'C4', 'UP', 'C901', 'PLR0912', 'PLR0913', 'PLR0915']
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.pyright]
+include = ['src', 'tests']
+pythonVersion = '3.12'
+typeCheckingMode = 'standard'
+venvPath = '..'
+venv = '.venv'
